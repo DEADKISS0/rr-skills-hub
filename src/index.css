@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   RR ALIADOS — SKILLS HUB v3.0
+   New Brandkit: Black + Coral Red + Purple
+   "Con las manos en el fuego."
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── NEW BRAND COLORS — RR ALIADOS 2026 ── */
+    --black: #000000;
+    --coral: #FF4444;
+    --coral-dark: #E63A3A;
+    --coral-light: #FF6666;
+    --purple: #9B59B6;
+    --purple-dark: #8E44AD;
+    --white: #FFFFFF;
+    --pitch: #0A0A0A;
+
+    /* Brand Opacity */
+    --coral-10: rgba(255, 68, 68, 0.1);
+    --coral-20: rgba(255, 68, 68, 0.2);
+    --coral-30: rgba(255, 68, 68, 0.3);
+    --coral-60: rgba(255, 68, 68, 0.6);
+    --purple-10: rgba(155, 89, 182, 0.1);
+    --purple-30: rgba(155, 89, 182, 0.3);
+
+    /* Typography */
+    --font-display: 'Bebas Neue', 'Neue Haas Grotesk', sans-serif;
+    --font-body: 'Inter', 'Graphie', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Shadows */
+    --shadow-coral: 0 0 30px rgba(255, 68, 68, 0.4);
+    --shadow-coral-sm: 0 0 15px rgba(255, 68, 68, 0.3);
+    --shadow-purple: 0 0 30px rgba(155, 89, 182, 0.3);
+
+    /* Transitions */
+    --t-fast: 0.2s ease;
+    --t-medium: 0.3s ease;
+    --t-slow: 0.5s ease;
+
+    /* ── DARK THEME (default) ── */
+    --bg-primary: #000000;
+    --bg-secondary: #0A0A0A;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-input: rgba(255, 255, 255, 0.03);
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.2);
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A0;
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --divider: rgba(255, 255, 255, 0.08);
+  }
+
+  /* ── LIGHT THEME ── */
+  :root.light {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F5F5F5;
+    --bg-card: rgba(0, 0, 0, 0.03);
+    --bg-hover: rgba(0, 0, 0, 0.06);
+    --bg-input: rgba(0, 0, 0, 0.03);
+    --border-primary: rgba(0, 0, 0, 0.1);
+    --border-hover: rgba(0, 0, 0, 0.2);
+    --text-primary: #000000;
+    --text-secondary: #555555;
+    --text-muted: rgba(0, 0, 0, 0.4);
+    --divider: rgba(0, 0, 0, 0.08);
+  }
+
+  * {
+    @apply border-[var(--border-primary)];
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--t-slow), color var(--t-slow);
+  }
+
+  ::selection {
+    background-color: var(--coral);
+    color: var(--white);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--coral); }
+}
+
+@layer utilities {
+  /* Fonts */
+  .font-display { font-family: var(--font-display); }
+  .font-mono-rr { font-family: var(--font-mono); }
+
+  /* Theme-aware backgrounds */
+  .bg-theme-primary { background-color: var(--bg-primary); }
+  .bg-theme-secondary { background-color: var(--bg-secondary); }
+  .bg-theme-card { background-color: var(--bg-card); }
+  .bg-theme-hover { background-color: var(--bg-hover); }
+  .bg-theme-input { background-color: var(--bg-input); }
+
+  /* Theme-aware text */
+  .text-theme-primary { color: var(--text-primary); }
+  .text-theme-secondary { color: var(--text-secondary); }
+  .text-theme-muted { color: var(--text-muted); }
+
+  /* Theme-aware borders */
+  .border-theme { border-color: var(--border-primary); }
+  .border-theme-hover { border-color: var(--border-hover); }
+
+  /* Coral glow (replaces ember) */
+  .shadow-coral { box-shadow: var(--shadow-coral); }
+  .shadow-coral-sm { box-shadow: var(--shadow-coral-sm); }
+
+  /* Section label */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--coral);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Stat number */
+  .stat-number {
+    font-family: var(--font-display);
+    line-height: 0.85;
+  }
+
+  /* Micro text */
+  .text-micro {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Animations */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+  .animate-pulse-coral {
+    animation: pulseCoral 2s ease-in-out infinite;
+  }
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseCoral {
+  0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(255, 68, 68, 0.3); }
+  50% { opacity: 0.85; box-shadow: 0 0 30px rgba(255, 68, 68, 0.6); }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: staggerIn 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+
+@keyframes staggerIn {
+  to { opacity: 1; transform: translateY(0); }
+}
